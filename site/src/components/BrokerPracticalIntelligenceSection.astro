@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import brokerBranding from "../assets/broker-branding.png";
-import confidentialQuestionnaire from "../assets/confidential-questionnaire.png";
-import spotOnProfileReport from "../assets/spoton.png";
-import spotonMatch from "../assets/spoton_match.png";
+import brokerCustomBrandingExperience from "../assets/broker-custom-branding-experience.png";
+import confidentialQuestionnaire from "../assets/broker-confidential-questionnaire-cropped.png";
+import spotOnProfileReport from "../assets/broker-spoton-profile-matched-accents.png";
+import spotonMatch from "../assets/broker-spoton-match-table.png";
 
 const features = [
   {
@@ -11,9 +11,9 @@ const features = [
     title: "See exactly who you're talking to.",
     body: "Understand every client's fit, temperament, and business-owner potential with an objective, science-based read on who they are.",
     tone: "teal",
-    icon: "candidate",
     image: spotOnProfileReport,
-    imageAlt: "SpotOn! Profile candidate report",
+    imageAlt: "SpotOn! Profile summary showing values, work style, culture, and stages of growth",
+    callout: "See values, work style, and growth preferences in one profile.",
     details: [
       "Objective, science-based read on temperament and fit",
       "Business-owner potential scored, not guessed",
@@ -25,9 +25,9 @@ const features = [
     title: "Turn candidate insight into stronger franchise matches.",
     body: "SpotOn! Match compares each candidate’s Profile with the success benchmarks of participating franchise brands giving you a ranked list of stronger-fit opportunities and clear reasons behind each match.",
     tone: "orange",
-    icon: "match",
     image: spotonMatch,
-    imageAlt: "SpotOn! Match ranked brand results",
+    imageAlt: "SpotOn! Match summary showing ranked franchise brands and fit scores by dimension",
+    callout: "Compare ranked opportunities and the dimensions behind each match.",
     details: [
       "Compares candidates with brand-specific success benchmarks",
       "Evaluates alignment across values, culture, systems, skills and execution",
@@ -39,9 +39,9 @@ const features = [
     title: "Get ahead of the hard conversations.",
     body: "A customizable questionnaire that surfaces net worth, liquidity, and background details before you invest more time.",
     tone: "orange",
-    icon: "questionnaire",
     image: confidentialQuestionnaire,
-    imageAlt: "Confidential Questionnaire settings with customizable sections, question counts, and status controls",
+    imageAlt: "Confidential Questionnaire summary showing decision timeframe, expected owner role, and business interests",
+    callout: "Bring ownership plans and business interests into the first conversation.",
     details: [
       "Runs alongside the assessment or as its own link",
       "Simplified or comprehensive net worth calculator",
@@ -53,21 +53,24 @@ const features = [
     title: "Every report looks like your practice.",
     body: "Every assessment link and report carries your logo and accent color, so clients see your practice at every step — not a vendor.",
     tone: "teal",
-    icon: "branding",
-    image: brokerBranding,
-    imageAlt: "Broker branding settings alongside a client assessment customized with the broker's logo and accent color",
+    image: brokerCustomBrandingExperience,
+    imageAlt: "Custom branding experience showing a FranBridge assessment, logo, and brand color settings",
+    callout: "Your logo and accent color carry through to the client experience.",
     details: [
       "Your logo and colors on every candidate report",
       "Consistent branding across assessment and Confidential Questionnaire links",
       "Reinforces your credibility in every client interaction"
     ]
   }
-];
+] as const;
 
 const toneClasses = {
-  orange: { icon: "bg-[#fff1df] text-[#fd7730]", label: "text-[#a8420c]", check: "text-[#fd7730]" },
-  teal: { icon: "bg-[#dcf7ee] text-[#087f65]", label: "text-[#087f65]", check: "text-[#087f65]" }
+  orange: { label: "text-[#a8420c]", check: "text-[#fd7730]" },
+  teal: { label: "text-[#087f65]", check: "text-[#087f65]" }
 };
+
+// Image column width: full shell width on mobile, half of the 1240px shell (minus the 3rem gap) from md up.
+const columnSizes = "(min-width: 768px) min(596px, calc(50vw - 2.75rem)), calc(100vw - 2.5rem)";
 ---
 
 <section class="home-section overflow-hidden border-b border-[#dce9e6] bg-[#f4fbfa]">
@@ -83,37 +86,22 @@ const toneClasses = {
     <div class="mt-12 flex flex-col gap-16 md:mt-16 md:gap-20">
       {features.map((feature, index) => (
         <article class:list={["grid gap-8 md:grid-cols-2 md:gap-12", index % 2 === 1 && "md:[&>*:first-child]:order-2"]}>
-          <div class="relative">
-            <div class="overflow-hidden rounded-2xl border border-[#e2ecea] bg-white shadow-[0_18px_44px_rgba(25,55,70,0.1)]">
-              {feature.image ? (
-                <div class="flex h-[260px] items-center justify-center bg-[#f8fbfa] sm:h-[300px]">
-                  <Image
-                    src={feature.image}
-                    alt={feature.imageAlt}
-                    loading="lazy"
-                    widths={[420, 640, 880]}
-                    sizes="(max-width: 768px) calc(100vw - 3.75rem), 46vw"
-                    class:list={[
-                      "block h-full w-full object-contain",
-                      feature.icon === "questionnaire" || feature.icon === "branding" ? "p-1 sm:p-2" : "p-5"
-                    ]}
-                  />
-                </div>
-              ) : (
-                <div class="flex h-[260px] flex-col items-center justify-center gap-3 border-2 border-dashed border-[#d7e2df] bg-[#fafcfb] px-8 text-center sm:h-[300px]">
-                  <span class:list={["flex size-14 items-center justify-center rounded-full", toneClasses[feature.tone].icon]} aria-hidden="true">
-                    {feature.icon === "questionnaire" && <svg viewBox="0 0 48 48" class="size-7 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]"><rect x="10" y="7" width="28" height="37" rx="3"/><path d="M18 7V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v1"/><path d="M17 20h14M17 27h14M17 34h9"/></svg>}
-                    {feature.icon === "branding" && <svg viewBox="0 0 48 48" class="size-7 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.6]"><path d="M6 23 23 6h13a6 6 0 0 1 6 6v13L25 42a3.5 3.5 0 0 1-5 0L6 28a3.5 3.5 0 0 1 0-5Z"/><circle cx="33" cy="15" r="3"/></svg>}
-                  </span>
-                  <p class="text-sm font-medium italic leading-snug text-[#67717b]">{feature.placeholder}</p>
-                  <span class="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#697177] shadow-[0_2px_6px_rgba(23,35,62,0.06)]">Image coming soon</span>
-                </div>
-              )}
-            </div>
-          </div>
+          <figure class="min-w-0">
+            <Image
+              src={feature.image}
+              alt={feature.imageAlt}
+              loading="lazy"
+              quality={90}
+              widths={[480, 720, 960, 1200, 1536]}
+              sizes={columnSizes}
+              class:list={["block h-auto w-full", feature.label === "Broker Branding" ? "rounded-xl" : "mix-blend-multiply"]}
+            />
+            <figcaption class="mt-4 border-l-[3px] border-[#087f65] pl-3 text-sm leading-relaxed text-[#425957]">
+              {feature.callout}
+            </figcaption>
+          </figure>
 
           <div>
-
             <p class:list={["text-sm font-bold uppercase tracking-[0.14em]", toneClasses[feature.tone].label]}>{feature.label}</p>
             <h3 class="font-display mt-2 text-2xl font-bold leading-tight text-[#17233e] sm:text-[1.75rem]">{feature.title}</h3>
             <p class="mt-3 text-base leading-relaxed text-[#56586a]">{feature.body}</p>

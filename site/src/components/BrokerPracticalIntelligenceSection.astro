@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import brokerBrandingAssessment from "../assets/broker-branding-assessment.png";
-import brokerBrandingSettings from "../assets/broker-branding-settings.png";
+import brokerCustomBrandingExperience from "../assets/broker-custom-branding-experience.png";
 import confidentialQuestionnaire from "../assets/broker-confidential-questionnaire-cropped.png";
 import spotOnProfileReport from "../assets/broker-spoton-profile-matched-accents.png";
 import spotonMatch from "../assets/broker-spoton-match-table.png";
@@ -54,7 +53,8 @@ const features = [
     title: "Every report looks like your practice.",
     body: "Every assessment link and report carries your logo and accent color, so clients see your practice at every step — not a vendor.",
     tone: "teal",
-    image: null,
+    image: brokerCustomBrandingExperience,
+    imageAlt: "Custom branding experience showing a FranBridge assessment, logo, and brand color settings",
     callout: "Your logo and accent color carry through to the client experience.",
     details: [
       "Your logo and colors on every candidate report",
@@ -71,8 +71,6 @@ const toneClasses = {
 
 // Image column width: full shell width on mobile, half of the 1240px shell (minus the 3rem gap) from md up.
 const columnSizes = "(min-width: 768px) min(596px, calc(50vw - 2.75rem)), calc(100vw - 2.5rem)";
-// Branding composite images are 80% of the column.
-const compositeSizes = "(min-width: 768px) min(477px, calc(40vw - 2.2rem)), calc(80vw - 2rem)";
 ---
 
 <section class="home-section overflow-hidden border-b border-[#dce9e6] bg-[#f4fbfa]">
@@ -89,38 +87,15 @@ const compositeSizes = "(min-width: 768px) min(477px, calc(40vw - 2.2rem)), calc
       {features.map((feature, index) => (
         <article class:list={["grid gap-8 md:grid-cols-2 md:gap-12", index % 2 === 1 && "md:[&>*:first-child]:order-2"]}>
           <figure class="min-w-0">
-            {feature.image ? (
-              <Image
-                src={feature.image}
-                alt={feature.imageAlt}
-                loading="lazy"
-                quality={90}
-                widths={[480, 720, 960, 1200, 1536]}
-                sizes={columnSizes}
-                class="block h-auto w-full mix-blend-multiply"
-              />
-            ) : (
-              <div class="relative aspect-[3/2]">
-                <Image
-                  src={brokerBrandingSettings}
-                  alt="FranBridge logo and orange accent selected in broker branding settings"
-                  loading="lazy"
-                  quality={90}
-                  widths={[400, 600, 800, 1000, 1200]}
-                  sizes={compositeSizes}
-                  class="absolute left-0 top-[3%] h-auto w-[80%] rounded-lg shadow-[0_10px_28px_rgba(23,35,62,0.14)]"
-                />
-                <Image
-                  src={brokerBrandingAssessment}
-                  alt="FranBridge client assessment with matching orange accents and logo"
-                  loading="lazy"
-                  quality={90}
-                  widths={[400, 600, 800, 1000, 1200]}
-                  sizes={compositeSizes}
-                  class="absolute bottom-[3%] right-0 h-auto w-[80%] rounded-lg shadow-[0_10px_28px_rgba(23,35,62,0.18)]"
-                />
-              </div>
-            )}
+            <Image
+              src={feature.image}
+              alt={feature.imageAlt}
+              loading="lazy"
+              quality={90}
+              widths={[480, 720, 960, 1200, 1536]}
+              sizes={columnSizes}
+              class:list={["block h-auto w-full", feature.label === "Broker Branding" ? "rounded-xl" : "mix-blend-multiply"]}
+            />
             <figcaption class="mt-4 border-l-[3px] border-[#087f65] pl-3 text-sm leading-relaxed text-[#425957]">
               {feature.callout}
             </figcaption>

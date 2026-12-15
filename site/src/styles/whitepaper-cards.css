@@ -1,0 +1,4 @@
+.whitepaper-card__icon { display: flex; align-items: center; justify-content: center; height: 7rem; border-radius: .5rem; background: #eef4f2; color: #087f65; }
+.whitepaper-card__icon svg { width: 2.5rem; height: 2.5rem; }
+.whitepaper-card__link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #087f65; font-size: .875rem; font-weight: 700; }
+.whitepaper-card__link:hover { color: #a8420c; }

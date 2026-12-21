@@ -6,6 +6,8 @@ interface SanityWhitepaper {
   title?: string;
   description?: string;
   url?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface Whitepaper {
@@ -13,6 +15,8 @@ export interface Whitepaper {
   title: string;
   description: string;
   url: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export const WHITEPAPERS_PAGE_SIZE = 10;
@@ -27,7 +31,9 @@ let whitepapersPromise: Promise<Whitepaper[]> | undefined;
 
 const WHITEPAPERS_QUERY = defineQuery(/* groq */ `
   *[_type == "whitepaper"] | order(_createdAt desc) {
-    _id, title, description, url
+    _id, title, description, url,
+    "imageUrl": coalesce(image.asset->url, coverImage.asset->url, thumbnail.asset->url),
+    "imageAlt": coalesce(image.alt, coverImage.alt, thumbnail.alt)
   }
 `);
 
@@ -49,6 +55,8 @@ async function fetchWhitepapers(): Promise<Whitepaper[]> {
       title,
       description,
       url: url.href,
+      imageUrl: document.imageUrl ? `${document.imageUrl}?w=640&h=360&fit=crop&auto=format` : undefined,
+      imageAlt: document.imageAlt?.trim() || "",
     }];
   });
 }

@@ -1,4 +1,18 @@
-.whitepaper-card__icon { display: flex; align-items: center; justify-content: center; height: 7rem; border-radius: .5rem; background: #eef4f2; color: #087f65; }
-.whitepaper-card__icon svg { width: 2.5rem; height: 2.5rem; }
+.whitepaper-card__placeholder { flex-direction: column; justify-content: center; background: linear-gradient(135deg, #eef4f2 0%, #fff4ed 100%); }
+.whitepaper-card__placeholder > svg { width: 3rem; height: 3rem; color: #087f65; }
 .whitepaper-card__link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: #087f65; font-size: .875rem; font-weight: 700; }
 .whitepaper-card__link:hover { color: #a8420c; }
+.whitepaper-modal { width: min(1100px, calc(100% - 2rem)); height: calc(100dvh - 3rem); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: transparent; }
+.whitepaper-modal::backdrop { background: rgb(17 20 25 / .85); backdrop-filter: blur(4px); }
+.whitepaper-modal__panel { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 1rem; background: #fff; box-shadow: 0 25px 50px -12px rgb(0 0 0 / .4); }
+.whitepaper-modal__bar { display: flex; align-items: center; gap: 1rem; padding: .5rem .5rem .5rem 1.25rem; border-bottom: 1px solid #e2e5ec; }
+.whitepaper-modal__title { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: #22252a; font-size: 1rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.whitepaper-modal__external { flex-shrink: 0; color: #087f65; font-size: .875rem; font-weight: 700; }
+.whitepaper-modal__external:hover { color: #a8420c; }
+.whitepaper-modal__close { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: .5rem; color: #3b3e47; font-size: 1.75rem; line-height: 1; }
+.whitepaper-modal__close:hover { background: #f4f6f9; }
+.whitepaper-modal a:focus-visible, .whitepaper-modal__close:focus-visible { outline: 3px solid #087f65; outline-offset: 2px; }
+.whitepaper-modal__frame { position: relative; flex: 1; min-height: 0; background: #f7f8fb; }
+.whitepaper-modal__frame::before { content: "Loading whitepaper…"; position: absolute; inset: 0; display: grid; place-items: center; color: #56586a; font-size: .9375rem; }
+.whitepaper-modal__frame iframe { position: relative; display: block; width: 100%; height: 100%; border: 0; }
+@media (max-width: 639px) { .whitepaper-modal { width: 100%; height: 100dvh; } .whitepaper-modal__panel { border-radius: 0; } .whitepaper-modal__external { display: none; } }

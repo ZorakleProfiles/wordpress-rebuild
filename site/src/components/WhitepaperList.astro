@@ -1,0 +1,199 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import PaginationNav from "./PaginationNav.astro";
+import { whitepaperCardHtml } from "../lib/whitepaper-card";
+import type { PaginatedWhitepapers } from "../lib/whitepapers";
+import "../styles/podcast-cards.css";
+import "../styles/whitepaper-cards.css";
+
+interface Props { pageData: PaginatedWhitepapers; }
+const { pageData } = Astro.props;
+const description = "Explore Zorakle whitepapers on franchisee selection, alignment, and franchise development.";
+const title = pageData.page > 1
+  ? `Whitepapers & Resources - Page ${pageData.page} | Zorakle`
+  : "Whitepapers & Resources | Zorakle";
+const metaDescription = pageData.page > 1
+  ? `Page ${pageData.page} of ${pageData.totalPages}: ${description}`
+  : description;
+---
+
+<MainLayout title={title} description={metaDescription}>
+  <SiteHeader />
+  <main class="bg-[#f7f8fb]">
+    <section class="py-14 md:py-16">
+      <div class="section-shell">
+        <h1 class="page-title">Whitepapers</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#56586a]">Explore research and practical insights from Zorakle.</p>
+        <div class="mt-6 max-w-xl">
+          <label for="whitepaper-search" class="sr-only">Search whitepapers</label>
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b8f99]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6" /><line x1="14.5" y1="14.5" x2="19" y2="19" stroke-linecap="round" /></svg>
+            <input id="whitepaper-search" type="search" autocomplete="off" placeholder="Search whitepapers" class="w-full rounded-lg border border-[#d1d4dd] bg-white py-2.5 pl-10 pr-3 text-base text-[#22252a] shadow-sm outline-none transition placeholder:text-[#6f727a] focus:border-[#fd7730] focus:ring-2 focus:ring-[#fff2eb]" />
+          </div>
+        </div>
+
+        <div id="whitepaper-default">
+          {pageData.whitepapers.length > 0 ? (
+            <div class="podcast-grid mt-6">
+              {pageData.whitepapers.map((whitepaper) => <Fragment set:html={whitepaperCardHtml(whitepaper)} />)}
+            </div>
+          ) : (
+            <div class="mt-8 rounded-xl border border-[#d1d4dd] bg-white p-8 text-[#3b3e47]">No whitepapers are available yet.</div>
+          )}
+          <PaginationNav basePath="/whitepapers" currentPage={pageData.page} totalPages={pageData.totalPages} />
+        </div>
+
+        <div id="whitepaper-results" hidden>
+          <p id="whitepaper-results-count" class="mt-6 text-sm font-semibold text-[#3b3e47]" aria-live="polite" />
+          <div id="whitepaper-results-list" class="podcast-grid mt-4" />
+          <p id="whitepaper-results-empty" class="mt-4 rounded-xl border border-[#d1d4dd] bg-white p-8 text-[#3b3e47]" hidden>No whitepapers matched your search.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="whitepaper-modal" aria-labelledby="whitepaper-modal-title" data-whitepaper-modal>
+    <div class="whitepaper-modal__panel">
+      <div class="whitepaper-modal__bar">
+        <h2 id="whitepaper-modal-title" class="whitepaper-modal__title" data-whitepaper-modal-title>Whitepaper</h2>
+        <a class="whitepaper-modal__external" href="#" target="_blank" rel="noopener noreferrer" data-whitepaper-modal-external>Open in new tab <span aria-hidden="true">↗</span></a>
+        <button type="button" class="whitepaper-modal__close" aria-label="Close whitepaper" data-whitepaper-modal-close><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="whitepaper-modal__frame" data-whitepaper-modal-frame></div>
+    </div>
+  </dialog>
+  <SiteFooter />
+</MainLayout>
+
+<script>
+  const modal = document.querySelector("[data-whitepaper-modal]");
+  if (modal instanceof HTMLDialogElement) {
+    const frame = modal.querySelector("[data-whitepaper-modal-frame]")!;
+    const heading = modal.querySelector("[data-whitepaper-modal-title]")!;
+    const external = modal.querySelector<HTMLAnchorElement>("[data-whitepaper-modal-external]")!;
+    const closeButton = modal.querySelector<HTMLButtonElement>("[data-whitepaper-modal-close]")!;
+    let opener: HTMLElement | null = null;
+
+    const cleanup = () => {
+      frame.replaceChildren();
+      document.body.style.overflow = "";
+      opener?.focus();
+      opener = null;
+    };
+    const close = () => {
+      if (modal.open) modal.close();
+    };
+
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[data-whitepaper-open]");
+      if (!link) return;
+      event.preventDefault();
+      const title = link.dataset.whitepaperTitle || "Whitepaper";
+      const iframe = document.createElement("iframe");
+      iframe.src = link.href;
+      iframe.title = title;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.replaceChildren(iframe);
+      heading.textContent = title;
+      external.href = link.href;
+      // The image link is hidden from assistive tech, so return focus to the title link instead.
+      opener = link.getAttribute("tabindex") === "-1"
+        ? link.closest("article")?.querySelector<HTMLElement>(".podcast-card__title a") ?? link
+        : link;
+      modal.showModal();
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    });
+
+    closeButton.addEventListener("click", close);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) close();
+    });
+    modal.addEventListener("close", cleanup);
+  }
+</script>
+
+<script>
+  import { whitepaperCardHtml } from "../lib/whitepaper-card";
+  import type { Whitepaper } from "../lib/whitepapers";
+
+  const input = document.getElementById("whitepaper-search") as HTMLInputElement | null;
+  const defaultView = document.getElementById("whitepaper-default");
+  const results = document.getElementById("whitepaper-results");
+  const list = document.getElementById("whitepaper-results-list");
+  const count = document.getElementById("whitepaper-results-count");
+  const empty = document.getElementById("whitepaper-results-empty");
+
+  if (input && defaultView && results && list && count && empty) {
+    let entries: Whitepaper[] | null = null;
+    let loadState: "idle" | "loading" | "ready" | "error" = "idle";
+    let timer: number;
+
+    function render(query: string) {
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      if (!terms.length) {
+        results!.hidden = true;
+        defaultView!.hidden = false;
+        return;
+      }
+      defaultView!.hidden = true;
+      results!.hidden = false;
+      if (!entries) {
+        count!.textContent = loadState === "error" ? "Search is unavailable right now." : "Searching…";
+        list!.hidden = true;
+        empty!.hidden = true;
+        return;
+      }
+      const matches = entries.filter((entry) => {
+        const text = `${entry.title} ${entry.description}`.toLowerCase();
+        return terms.every((term) => text.includes(term));
+      });
+      count!.textContent = `${matches.length} ${matches.length === 1 ? "result" : "results"} for “${query}”`;
+      list!.innerHTML = matches.map(whitepaperCardHtml).join("");
+      list!.hidden = matches.length === 0;
+      empty!.hidden = matches.length !== 0;
+    }
+
+    function loadIndex() {
+      if (loadState === "loading" || loadState === "ready") return;
+      loadState = "loading";
+      fetch("/search/whitepapers.json", {headers: {Accept: "application/json"}})
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          entries = Array.isArray(data) ? data : [];
+          loadState = "ready";
+          render(input!.value.trim());
+        })
+        .catch(() => {
+          loadState = "error";
+          render(input!.value.trim());
+        });
+    }
+
+    input.addEventListener("focus", loadIndex, {once: true});
+    input.addEventListener("input", () => {
+      loadIndex();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const query = input.value.trim();
+        render(query);
+        const url = new URL(window.location.href);
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        window.history.replaceState({}, "", url);
+      }, 120);
+    });
+
+    const initial = new URL(window.location.href).searchParams.get("q") || "";
+    if (initial) {
+      input.value = initial;
+      render(initial.trim());
+      loadIndex();
+    }
+  }
+</script>

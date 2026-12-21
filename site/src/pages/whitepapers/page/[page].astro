@@ -1,0 +1,16 @@
+---
+import WhitepaperList from "../../../components/WhitepaperList.astro";
+import { getWhitepaperPaginationPaths, type PaginatedWhitepapers } from "../../../lib/whitepapers";
+
+export async function getStaticPaths() {
+  return getWhitepaperPaginationPaths();
+}
+
+interface Props {
+  pageData: PaginatedWhitepapers;
+}
+
+const { pageData } = Astro.props;
+---
+
+<WhitepaperList pageData={pageData} />

@@ -1,0 +1,8 @@
+---
+import WhitepaperList from "../../components/WhitepaperList.astro";
+import { getPaginatedWhitepapers } from "../../lib/whitepapers";
+
+const pageData = await getPaginatedWhitepapers(1);
+---
+
+<WhitepaperList pageData={pageData} />

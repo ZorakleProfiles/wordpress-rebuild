@@ -1,89 +1,127 @@
 ---
 import { Image } from "astro:assets";
-import attractionReports from "../assets/practical-attraction-reports.png";
-import candidateReports from "../assets/practical-candidate-reports.png";
-import systemReports from "../assets/practical-system-reports.png";
+import attractionVisual from "../assets/practical-attraction-panels-v2.png";
+import candidateVisual from "../assets/practical-candidate-panels-v2.png";
+import systemVisual from "../assets/practical-system-panels-v2.png";
 
-const cards = [
+const features = [
   {
-    title: "Attraction Intelligence",
-    body: "Use your Marketing Blueprint and SpotOn! Referrals to attract better-fit franchise candidates.",
-    tone: "orange",
-    icon: "attraction",
-    image: attractionReports,
-    imageAlt: "Marketing Blueprint report beside the SpotOn! Referrals tool"
+    key: "attraction",
+    label: "Attraction Intelligence",
+    title: "Identify who to attract and how to reach them.",
+    products: "SpotOn! Marketing Blueprint + SpotOn! Referrals",
+    body: "Build a clear picture of your ideal franchisee, then keep referred candidates and their fit reports in view.",
+    details: [
+      "Define the right persona with the Marketing Blueprint",
+      "Track referred candidates, Overall Fit scores, and reports",
+    ],
+    image: attractionVisual,
+    imageAlt: "Marketing Blueprint persona report and SpotOn! Referrals candidate dashboard",
   },
   {
-    title: "Candidate Intelligence",
-    body: "Use the SpotOn! Profile and Eclipse Report to evaluate and compare franchise candidates.",
-    tone: "teal",
-    icon: "candidate",
-    image: candidateReports,
-    imageAlt: "SpotOn Blueprint and Eclipse Report covers"
+    key: "candidate",
+    label: "Candidate Intelligence",
+    title: "Establish your benchmark. Compare candidate fit.",
+    products: "SpotOn! Blueprint + SpotOn! Eclipse Report",
+    body: "See what distinguishes your top performers, then compare each candidate with that benchmark across the dimensions that matter.",
+    details: [
+      "Review values and social intelligence benchmarks",
+      "See overall fit and the factors behind each score",
+    ],
+    image: candidateVisual,
+    imageAlt: "SpotOn! Blueprint benchmark and Eclipse candidate comparison reports",
   },
   {
-    title: "System Intelligence",
-    body: "Use the Blueprint and Alignment Report to strengthen performance over time.",
-    tone: "navy",
-    icon: "system",
-    image: systemReports,
-    imageAlt: "System Blueprint and Alignment Report covers"
-  }
-];
+    key: "system",
+    label: "System Intelligence",
+    title: "Discover alignment. Identify friction. Strengthen performance.",
+    products: "SpotOn! Blueprint + SpotOn! Alignment Report",
+    body: "Connect your system's expectations with top performer findings and turn gaps into focused recommendations.",
+    details: [
+      "Understand values, culture, systems, skills, and execution",
+      "Focus recruitment messaging, ownership expectations, and support",
+    ],
+    image: systemVisual,
+    imageAlt: "SpotOn! Blueprint executive summary and Alignment Report",
+  },
+] as const;
 
-const iconToneClasses = {
-  orange: "bg-[#ffebe1] text-[#ff5a18]",
-  teal: "bg-[#d4f8f1] text-[#00a88a]",
-  navy: "bg-[#d4f8f1] text-[#00a88a]"
-};
+const imageSizes = "(min-width: 768px) min(596px, calc(50vw - 2.75rem)), calc(100vw - 2.5rem)";
 ---
 
-<section class="home-section overflow-hidden border-b border-[#dce9e6] bg-[#fff]">
+<section class="home-section overflow-hidden border-b border-[#dce9e6] bg-[#f4fbfa]" aria-labelledby="practical-title">
   <div class="section-shell">
     <header class="text-center">
       <p class="section-eyebrow">Practical Intelligence</p>
-      <h2 class="section-title text-center">Explore the Insight Behind Better Decisions.</h2>
+      <h2 id="practical-title" class="section-title text-center">Explore the Insight Behind Better Decisions.</h2>
     </header>
 
-    <div class="mx-auto mt-10 grid max-w-[720px] gap-5 md:mt-12 lg:max-w-none lg:grid-cols-3">
-      {cards.map((card) => (
-        <article class="bg-[#f4fbfa] group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e2ecea] px-[18px] pb-[17px] pt-5 shadow-[0_13px_34px_rgba(25,55,70,0.07)] lg:min-h-[485px]">
-          <div class="grid min-h-[100px] grid-cols-[66px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[82px_minmax(0,1fr)] sm:gap-4">
-            <div
-              class:list={[
-                "flex size-[66px] items-center justify-center rounded-full sm:size-[82px] [&_svg]:size-[37px] sm:[&_svg]:size-[45px] [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.8]",
-                iconToneClasses[card.tone]
-              ]}
-              aria-hidden="true"
-            >
-              {card.icon === "attraction" && <svg viewBox="0 0 48 48"><path d="M7 27h7l19 9V10L14 19H7v8Z"/><path d="m14 27 4 13h7l-5-11M38 15l5-4M39 23h6M38 31l5 4"/></svg>}
-              {card.icon === "candidate" && <svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="6"/><circle cx="10" cy="20" r="4"/><circle cx="38" cy="20" r="4"/><path d="M14 39v-7c0-7 4-11 10-11s10 4 10 11v7M3 38v-5c0-5 3-8 8-8h3M45 38v-5c0-5-3-8-8-8h-3"/></svg>}
-              {card.icon === "system" && <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M39 9l-4 4M13 35l-4 4"/><circle cx="24" cy="24" r="17" stroke-dasharray="5 4"/></svg>}
-            </div>
-            <div>
-              <h3 class="font-display text-base font-bold leading-snug text-[#111827] sm:text-lg">{card.title}</h3>
-              <p class="mt-1.5 text-sm leading-snug text-[#5f6673]">{card.body}</p>
-            </div>
-          </div>
+    <div class="mt-12 flex flex-col gap-16 md:mt-16 md:gap-20">
+      {features.map((feature, index) => (
+        <article class:list={["grid items-center gap-8 md:grid-cols-2 md:gap-12", index % 2 === 1 && "md:[&>*:first-child]:order-2"]}>
+          <figure class:list={["practical-visual", `practical-visual--${feature.key}`]} role="img" aria-label={feature.imageAlt}>
+            <Image src={feature.image} alt="" aria-hidden="true" loading="lazy" widths={[480, 720, 960, 1200, 1536]} sizes={imageSizes} class="practical-visual__report" />
+          </figure>
 
-          <div class="-mx-2 mb-2.5 mt-1.5 flex flex-1 items-end justify-center overflow-hidden rounded-xl bg-[#f8fbfa] lg:min-h-[286px]">
-            <Image
-              src={card.image}
-              alt={card.imageAlt}
-              loading="lazy"
-              widths={[420, 640, 880]}
-              sizes="(max-width: 620px) calc(100vw - 3.75rem), (max-width: 1050px) 650px, 29vw"
-              class="block aspect-[4/3] h-auto w-full object-cover object-center transition-transform duration-[280ms] group-hover:scale-[1.012] motion-reduce:transition-none"
-            />
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.14em] text-[#087f65]">{feature.label}</p>
+            <h3 class="font-display mt-2 text-2xl font-bold leading-tight text-[#17233e] sm:text-[1.75rem]">{feature.title}</h3>
+            <p class="mt-3 text-base font-semibold leading-snug text-[#56586a]">{feature.products}</p>
+            <p class="mt-3 text-base leading-relaxed text-[#56586a]">{feature.body}</p>
+            <ul class="mt-5 flex flex-col gap-3">
+              {feature.details.map((detail) => (
+                <li class="flex items-start gap-2.5 text-base leading-snug text-[#3b3e47]">
+                  <svg viewBox="0 0 20 20" class="mt-0.5 size-[17px] shrink-0 text-[#087f65]" aria-hidden="true"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+            <a class="btn-primary mt-6 gap-2" href="/request-reports/">
+              Get Sample Reports <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
         </article>
       ))}
     </div>
 
-    <div class="mt-8 flex justify-center">
-      <a class="btn-primary gap-2" href="/request-reports/">
-        Get Sample Reports <span aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
   </div>
 </section>
+
+<style>
+  .practical-visual {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 1.75;
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid #dce9e6;
+    border-radius: 1.5rem;
+    background: linear-gradient(145deg, #fff 18%, #eaf8f4 100%);
+    box-shadow: 0 18px 48px rgba(23, 35, 62, .09);
+  }
+  .practical-visual::before {
+    position: absolute;
+    z-index: -1;
+    right: -5rem;
+    bottom: -7rem;
+    width: 15rem;
+    height: 15rem;
+    border: 2rem solid #d9f7eb;
+    border-radius: 50%;
+    background: #09cc9c;
+    content: "";
+  }
+  .practical-visual__report {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    transform: translateY(-20%);
+  }
+
+  .practical-visual--system .practical-visual__report { transform: translateY(-11%); }
+</style>

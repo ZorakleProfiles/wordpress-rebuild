@@ -17,6 +17,7 @@ export const navLinks = [
       { href: "/podcasts/", label: "Podcasts" },
       { href: "/support/", label: "Support" },
       { href: "/webinars/", label: "Webinars" },
+      { href: "/whitepapers/", label: "Whitepapers" },
     ]
   },
 ];

@@ -157,7 +157,7 @@ const metaDescription = pageData.page > 1
     }
 
     function loadIndex() {
-      if (loadState !== "idle") return;
+      if (loadState === "loading" || loadState === "ready") return;
       loadState = "loading";
       fetch("/search/whitepapers.json", {headers: {Accept: "application/json"}})
         .then((response) => {
